@@ -41,6 +41,7 @@ export default withMermaid(
 						{ text: "4. Measure", link: "/4-measure" },
 						{ text: "5. Optimise", link: "/5-optimise" },
 						{ text: "6. Fine-tune (optional)", link: "/6-fine-tune" },
+						{ text: "7. Train your own model (optional)", link: "/7-train" },
 					],
 				},
 				{

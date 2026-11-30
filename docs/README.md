@@ -12,7 +12,7 @@ You can use a terminal and copy commands. You do not need to know how AI models 
 
 ## The learning path
 
-Follow the five steps in order. Each step answers one question. Step 3 has two paths: start with the app (3a) if you are new, and use the terminal (3b) when you need more control. Step 6 is optional: most people never need it.
+Follow the five steps in order. Each step answers one question. Step 3 has two paths: start with the app (3a) if you are new, and use the terminal (3b) when you need more control. Steps 6 and 7 are optional: most people never need them.
 
 ```mermaid
 flowchart LR
@@ -33,6 +33,7 @@ flowchart LR
 | 4. Measure | Check how fast it answers, how much memory it uses and whether its answers are correct. | [Measure](4-measure.md) |
 | 5. Optimise | Change one setting at a time and keep only the changes that make it better. | [Optimise](5-optimise.md) |
 | 6. Fine-tune (optional) | Decide whether you need training at all. If you do, train a small adapter for one narrow task and compare it with the original model. | [Fine-tune](6-fine-tune.md) |
+| 7. Train your own model (optional) | Train a tiny model from scratch and explore collaborative training with CrowdGPT. | [Train your own model](7-train.md) |
 
 ## Reference pages
 
@@ -54,4 +55,4 @@ The no-terminal page, the memory size table and the quantization picture use Jer
 
 ## Scope
 
-Steps 1–5 cover **local inference**: running an existing model on your computer. [Step 6](6-fine-tune.md) covers fine-tuning: a small model trained on your Mac, or Inkling 2 Mini trained in the cloud and run on your Mac. Training a model from scratch is a different task. The [main handbook](https://github.com/jellydn/tiny-local-ai#train-a-small-model-from-scratch) introduces it.
+Steps 1–5 cover **local inference**: running an existing model on your computer. [Step 6](6-fine-tune.md) covers fine-tuning: a small model trained on your Mac, or Inkling 2 Mini trained in the cloud and run on your Mac. [Step 7](7-train.md) introduces training a model from scratch and collaborative training. The [main handbook](https://github.com/jellydn/tiny-local-ai#train-a-small-model-from-scratch) introduces it.
