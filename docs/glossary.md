@@ -448,6 +448,18 @@ To **merge** (or fuse) is to add the adapter's weights into the base model's wei
 
 *Example:* ask a large model to turn 1,000 support tickets into JSON, check the answers, then fine-tune a 1–2B model on them.
 
+### Pre-training
+
+**Pre-training** (or **training from scratch**) starts with random weights and teaches a model to predict the next token on a very large amount of text. It makes a new **base model**. Fine-tuning then changes that base model a little. Pre-training needs far more data and compute than fine-tuning. See [Step 7](7-train.md).
+
+*Example:* Meta reports that Llama 3.1 8B was pre-trained on about 15 trillion tokens and used 1.46 million H100 GPU hours (source-reported). By contrast, the mlx-lm documentation reports a LoRA fine-tune of a 7B model on one 32 GB M1 Max laptop (source-reported).
+
+### Continued pre-training
+
+**Continued pre-training** (CPT) takes a model that is already pre-trained and trains it more on plain text from one domain or language, such as medical notes or Turkish. It uses the same next-token task as pre-training, not question-and-answer examples. It costs much less than pre-training from scratch, but more than a LoRA fine-tune.
+
+*Example:* Liquid AI's model card for LFM3-1.7B links a notebook that teaches it Turkish from raw text with continued pre-training.
+
 ## Testing and sharing results
 
 ### Control run

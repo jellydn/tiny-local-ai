@@ -2,11 +2,11 @@
 
 Fine-tuning means training an existing model a little more on your own examples, so that it changes how it behaves. This page helps you decide whether you need it, then shows two paths: a small model trained fully on your Mac, and Inkling 2 Mini trained in the cloud and run on your Mac.
 
-[Back to the learning base](README.md) · Previous: [Step 5: Optimise](5-optimise.md)
+[Back to the learning base](README.md) · Previous: [Step 5: Optimise](5-optimise.md) · Next: [Step 7: Train your own model](7-train.md)
 
 > **Not tested on this hardware.** Nobody has run these steps on an M1 Max 32 GB or any other computer for this page yet. They follow the linked tool documentation and notebooks. Memory numbers are source-reported or estimated, never measured here. If you try them, please share your results in [Discussions](https://github.com/jellydn/tiny-local-ai/discussions).
 
-**Sources checked: 25 November 2026.** Training tools change quickly. Check the linked sources before a long run.
+**Sources checked: 25 November 2026. The mlx-lm release and LFM3 support were checked again on 1 December 2026.** Training tools change quickly. Check the linked sources before a long run.
 
 ## Should I fine-tune?
 
@@ -16,7 +16,9 @@ Usually not first. Try a better prompt first. Then try giving the model your doc
 
 ```mermaid
 flowchart TB
-    A["The model does not do<br/>what I want"] --> B{"Can a better prompt fix it?<br/>Instructions, 2–3 examples"}
+    A["The model does not do<br/>what I want"] --> S{"Is it too slow, or too big<br/>for my memory?"}
+    S -->|"yes"| S1["Training does not help.<br/>Go back to Step 5 or<br/>choose a smaller model"]
+    S -->|"no"| B{"Can a better prompt fix it?<br/>Instructions, 2–3 examples"}
     B -->|"yes"| B1["Use the prompt.<br/>No training."]
     B -->|"no"| C{"Does it miss facts?<br/>Your documents, new data"}
     C -->|"yes"| C1["Use RAG: give it<br/>the documents at answer time"]
@@ -33,6 +35,8 @@ flowchart TB
 | **Style:** your tone, your length, your labels | **New general skills:** better coding, maths or reasoning. A small set of examples cannot teach these. Choose a better base model. |
 | **One narrow task:** sort support tickets into 5 classes | **Fixing a model that does not fit or is too slow.** Training does not make a model smaller or faster. |
 | **[Distillation](glossary.md#distillation):** teach a small, fast model to copy a bigger model on one task | **Things a prompt already fixes.** A prompt costs nothing to change. |
+
+Fine-tuning starts from a model that already knows language. Building a new model from random weights is [pre-training](glossary.md#pre-training). It costs far more. [Step 7](7-train.md) explains the difference and the options between the two.
 
 ## Words on this page
 
@@ -80,7 +84,7 @@ This path trains a small model on an Apple silicon Mac with [mlx-lm](glossary.md
 
 **Which model:** this example uses [LiquidAI/LFM2.5-1.2B-Instruct-MLX-bf16](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-MLX-bf16) (2.3 GB). The released mlx-lm 0.32.2 supports its architecture.
 
-**LFM3-1.7B is the next step, but not yet.** [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) is made for fine-tuning to one task. When checked, mlx-lm 0.32.2 was the newest release, and it could not load LFM3. Support was merged in [ml-explore/mlx-lm#2016](https://github.com/ml-explore/mlx-lm/pull/2016) on 16 November 2026, after that release. When a newer release includes it, use `LiquidAI/LFM3-1.7B-MLX-bf16` in the same commands. Liquid AI's [MLX page](https://docs.liquid.ai/deployment/on-device/mlx) also lists MLX-VLM for LFM3 inference.
+**LFM3-1.7B is the next step, but not yet.** Liquid AI makes [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) for fine-tuning to one domain, format or tool. On 1 December 2026, mlx-lm 0.32.2 (16 October 2026) was the newest release, and it could not load LFM3: it has no `lfm3` model type. The pull request that adds LFM3, [ml-explore/mlx-lm#2016](https://github.com/ml-explore/mlx-lm/pull/2016), was still open and not merged. When a release lists LFM3 support, use `LiquidAI/LFM3-1.7B-MLX-bf16` (3.5 GB) in the same commands. Liquid AI's [MLX page](https://docs.liquid.ai/deployment/on-device/mlx) also lists MLX-VLM for LFM3 inference.
 
 ### A1. Install and download
 
@@ -186,7 +190,7 @@ It is about **Inkling 2 Mini** (26.4B parameters). It is not about Inkling 2 Sma
 Two reasons:
 
 1. **The tested training code runs on CUDA.** CUDA is NVIDIA's GPU system. Unsloth's [Inkling 2 Mini fine-tuning guide](https://unsloth.ai/docs/models/inkling-2-mini/fine-tuning) tests its Inkling-specific memory savings only on NVIDIA GPUs: it loads the 128 experts in each layer as 4 bits and keeps the loop gates in 16 bits. Unsloth has a general MLX training path for Macs, but when checked, the Inkling guide did not document or test it for Inkling. A Mac has no CUDA.
-2. **It does not fit.** Unsloth reports a peak of 21.1 GB on 24 GB GPUs, 25.7 GiB at 1,024 tokens and 29.4 GiB at 2,048 tokens (source-reported). The 32 GB M1 Max has a [Metal memory budget](glossary.md#metal-memory-budget) of 25.0 GiB for everything on the GPU. Even the lowest peak leaves almost no room, and the higher ones are above the budget.
+2. **It does not fit.** Unsloth reports peak memory of 21.1 GB on 24 GB GPUs, 25.7 GiB at 1,024 tokens and 29.4 GiB at 2,048 tokens (source-reported, in Unsloth's units; see [GB, GiB and MiB](glossary.md#gb-gib-and-mib)). The 32 GB M1 Max has a [Metal memory budget](glossary.md#metal-memory-budget) of 25.0 GiB for everything on the GPU. Even the lowest peak leaves almost no room, and the higher ones are above the budget.
 
 The export also needs about 150 GB of free disk (see B4).
 
@@ -267,3 +271,5 @@ Keep the fine-tune only when it wins on your task and still passes the six promp
 - [mlx-lm: Fine-tuning with LoRA or QLoRA](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md), the source for Path A's commands
 - [Liquid AI: Fine-tune LFMs](https://docs.liquid.ai/lfm/fine-tuning/overview)
 - [Main handbook: fine-tuning Inkling 2 Mini](https://github.com/jellydn/tiny-local-ai#fine-tuning-inkling-2-mini), including the hosted Tinker path
+
+Next: [Step 7: Train your own model (optional)](7-train.md), the difference between fine-tuning and building your own model.

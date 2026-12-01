@@ -274,7 +274,7 @@ Full fine-tuning changes all weights and needs much more memory than LoRA. Reinf
 
 ## Train a small model from scratch
 
-Continue with [Step 7: Train your own AI model](docs/7-train.md) for Apple silicon training, CrowdGPT and a proposed two-worker experiment.
+Continue with [Step 7: Train your own model](docs/7-train.md) for the difference between fine-tuning and pre-training, cheaper options such as continued pre-training and distillation, Apple silicon training, CrowdGPT and a proposed two-worker experiment.
 
 **Educational goal:** learn how training works: how text becomes tokens, how a model learns to predict the next token, how the **loss** (a number for how wrong the predictions are) goes down, how **gradients** tell each weight which way to change, and how to check progress on data the model did not train on. Making a model like Inkling 2 Mini needs far more data, computers and engineering than this exercise. Its published weights do not include a full recipe to recreate it.
 
