@@ -12,7 +12,7 @@ You can use a terminal and copy commands. You do not need to know how AI models 
 
 ## The learning path
 
-Follow the five steps in order. Each step answers one question. Step 3 has two paths: start with the app (3a) if you are new, and use the terminal (3b) when you need more control. Steps 6 and 7 are optional: most people never need them.
+Follow the five steps in order. Each step answers one question. Step 3 has two paths: start with the app (3a) if you are new, and use the terminal (3b) when you need more control. Steps 6, 7 and 8 are optional: most people never need 6 and 7, and 8 helps when a server runs all day.
 
 ```mermaid
 flowchart LR
@@ -23,6 +23,7 @@ flowchart LR
     E -.->|"next idea"| D
     E -.->|"optional"| F["6. Fine-tune<br/>Teach it one narrow task,<br/>measure again"]
     F -.->|"optional"| G["7. Train your own<br/>Why it rarely pays off;<br/>learn with a tiny model"]
+    E -.->|"optional"| H["8. Watch your server<br/>Live speed, cache<br/>and memory"]
 ```
 
 | Step | What you do in plain words | Page |
@@ -35,6 +36,7 @@ flowchart LR
 | 5. Optimise | Change one setting at a time and keep only the changes that make it better. | [Optimise](5-optimise.md) |
 | 6. Fine-tune (optional) | Decide whether you need training at all. If you do, train a small adapter for one narrow task and compare it with the original model. | [Fine-tune](6-fine-tune.md) |
 | 7. Train your own model (optional) | Learn how training your own model differs from fine-tuning, why it rarely pays off and which cheaper options exist. Then train a tiny model to learn how training works. | [Train your own model](7-train.md) |
+| 8. Watch your server (optional) | Turn on the server's metrics and watch speed, wait time, prompt cache and memory on a small local dashboard while you work. | [Watch your server](8-watch.md) |
 
 ## Reference pages
 
@@ -56,4 +58,4 @@ The no-terminal page, the memory size table and the quantization picture use Jer
 
 ## Scope
 
-Steps 1–5 cover **local inference**: running an existing model on your computer. [Step 6](6-fine-tune.md) covers fine-tuning: a small model trained on your Mac, or Inkling 2 Mini trained in the cloud and run on your Mac. [Step 7](7-train.md) covers training your own model: pre-training, the cheaper options between fine-tuning and pre-training, and a tiny educational model from the [main handbook](https://github.com/jellydn/tiny-local-ai#train-a-small-model-from-scratch).
+Steps 1–5 cover **local inference**: running an existing model on your computer. [Step 6](6-fine-tune.md) covers fine-tuning: a small model trained on your Mac, or Inkling 2 Mini trained in the cloud and run on your Mac. [Step 7](7-train.md) covers training your own model: pre-training, the cheaper options between fine-tuning and pre-training, and a tiny educational model from the [main handbook](https://github.com/jellydn/tiny-local-ai#train-a-small-model-from-scratch). [Step 8](8-watch.md) goes back to local inference: it shows how to watch a server that runs all day.

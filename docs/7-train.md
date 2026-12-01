@@ -2,7 +2,7 @@
 
 [Fine-tuning](6-fine-tune.md) changes a model that already knows language. Training your own model, also called [pre-training](glossary.md#pre-training), starts from random weights and teaches the model language from nothing. This page explains the difference, why almost nobody should pre-train a useful model, and the cheaper options between the two. Then it shows how to train a tiny model to learn how training works.
 
-[Back to the learning base](README.md) · Previous: [Step 6: Fine-tune](6-fine-tune.md)
+[Back to the learning base](README.md) · Previous: [Step 6: Fine-tune](6-fine-tune.md) · Next: [Step 8: Watch your server](8-watch.md)
 
 > **Not tested on this hardware.** Nobody has run the experiments on this page for this learning base. Costs and times are source-reported. Use them to plan, then measure.
 
