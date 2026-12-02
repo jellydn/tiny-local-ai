@@ -1,6 +1,6 @@
 # Clairic-flash: local document extraction experiment
 
-**Status: documentation-only scaffold. Local inference is not verified.**
+**Status: documentation-only scaffold. Local inference with the official setup is not verified.** One [unofficial run with a modified setup](#unofficial-macos-result-modified-setup) worked on macOS.
 Sources and the dependency check were reviewed on **2 December 2026**.
 
 The goal is a small Python command-line program that reads a document and returns named fields, such as an invoice number and total. The first experiment uses text. It has **zero paid API calls**, no server, no frontend and no database. Model downloads need internet access; document processing must run locally after setup. Hardware, storage and electricity still have costs.
@@ -124,6 +124,27 @@ This expected object contains values only. The real helper returns a richer resp
 
 The card documents `valid`, `complete`, `confidence` and `p_null` for generated scalar answers. Handle metadata according to the actual field type and response. Send the result to review when `truncated` is true or an answer is invalid or incomplete. `truncated` describes the answers: the runtime rejects input that is too long instead of cutting it. Check text spans against the retained source when spans are available. Treat a missing purchase order as a correct abstention, not an empty string or a guessed number.
 
+## Unofficial macOS result (modified setup)
+
+**Measured, modified setup, not the official installation:** this is one synthetic invoice, not a benchmark. It shows that one extraction can work on Apple Silicon. It does not show accuracy, speed or reliability in general.
+
+Setup on 2 December 2026:
+
+- **Hardware and tools:** M1 Max with 32 GB, macOS 26.6.2, uv 0.10.8, Python 3.11.15.
+- **Model:** `Cloudflare/clairic-flash` at revision `36ad68b999560f56b57ef16a22180f8cb83c6d77`, with the helper code from the same snapshot.
+- **Dependencies:** the official `requirements.txt` pins without `sgl-deep-gemm`. The other pins installed as macOS binaries, including torch 2.13.0, transformers 5.10.2 and xgrammar 0.2.1. In this revision, the deep_gemm, flashinfer and Triton code paths run only on CUDA with bfloat16.
+- **Run:** `load_release_model(snapshot_dir, device="mps", dtype=torch.float16, max_length=8192)`, then `systemone` with the `request.json` above. Networking to Hugging Face was off (`HF_HUB_OFFLINE=1`). float16 is not the release default; the default float32 does not fit in 32 GB.
+
+| Measure | Result |
+| --- | --- |
+| Model load (fresh process, local snapshot) | 30.7 s |
+| Extraction, first (cold) / second (warm) | 23.5 s / 9.2 s |
+| Fields correct against the expected values | 6 of 6, including `purchase_order` as null (`p_null` 0.99998) |
+| `truncated` | false |
+| Peak memory | 21.7 GB peak footprint (`/usr/bin/time -l`), 19.6 GiB MPS allocation, 11.6 GiB process resident memory |
+
+Transformers reported that its fast path for this model's linear attention was not installed and used its plain PyTorch implementation. It also printed a tokenizer "incorrect regex pattern" warning, which was not investigated. Repeat the run with your own documents before you rely on this setup.
+
 ## Minimal Python CLI after the runtime check passes
 
 The proposed CLI reads a UTF-8 text file and a JSON file containing the `fields` mapping. It loads an existing local model directory and calls the release helpers. **This is an interface plan; `extract.py` is not included and this command cannot run yet:**
@@ -189,10 +210,11 @@ Confidence is a model score, not a promise of correctness. Never select the acce
 | Check | Result on 2 December 2026 |
 | --- | --- |
 | Published dependencies, macOS arm64 / Python 3.11 | Failed binary-only resolution at `sgl-deep-gemm==0.1.5.post3` |
-| Runtime installation and import | Not run |
-| Weight download and model load | Not run |
-| CPU, MPS or CUDA extraction | Not run |
-| Accuracy, latency and peak memory | Not measured |
+| Official runtime installation and import | Not run |
+| Official weight download and model load | Not run |
+| CPU, MPS or CUDA extraction with the official setup | Not run |
+| MPS float16 extraction, modified setup | 6 of 6 fields correct on one synthetic invoice; see [Unofficial macOS result](#unofficial-macos-result-modified-setup) |
+| Benchmark accuracy, latency and peak memory | Not measured |
 | MLX/GGUF extraction parity | Not tested |
 | Paid API calls | None |
 
