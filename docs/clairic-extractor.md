@@ -62,7 +62,7 @@ This is a blocker for the published binary installation path on this target. It 
 Other limits to check before downloading weights:
 
 - **MPS** is PyTorch's Apple GPU backend. Selecting `device="mps"` does not prove that all operators and helper packages work. Neither MPS nor CPU inference was run here.
-- The inspected native engine defaults to float32 outside CUDA. **Estimated:** 9 billion weights at four bytes each need about 36 GB just for those weights. Actual model size, temporary memory and operating-system use add more. A 32 GB Mac is not a verified fit for this default. A lower-precision setting needs its own accuracy and compatibility check.
+- The inspected native engine defaults to float32 outside CUDA. **Estimated:** the published bfloat16 weight files total about 19.3 GB, so float32 weights need about 38.6 GB. Actual model size, temporary memory and operating-system use add more. A 32 GB Mac is not a verified fit for this default. A lower-precision setting needs its own accuracy and compatibility check.
 - An MLX or GGUF conversion must preserve the typed head and request behaviour. A successful chat response alone does not verify extraction, confidence scores or missing-field behaviour.
 - CUDA execution also remains untested in this project. The upstream example is a source-reported starting point, not a result from this Mac.
 
@@ -120,9 +120,9 @@ Use synthetic documents first. The `state` below is the entire invoice. The `fie
 }
 ```
 
-This expected object contains values only. The real helper returns a richer response with `answers`, `truncated` and `usage`. Preserve it before mapping answers to values for comparison. Do not fabricate confidence scores, character spans or an example success response.
+This expected object contains values only. The real helper returns a richer response with `model`, `answers`, `truncated` and `usage`. Preserve it before mapping answers to values for comparison. Do not fabricate confidence scores, character spans or an example success response.
 
-The card documents `valid`, `complete`, `confidence` and `p_null` for generated scalar answers. Handle metadata according to the actual field type and response. Reject truncated requests or invalid/incomplete answers from automatic acceptance. Check text spans against the retained source when spans are available. Treat a missing purchase order as a correct abstention, not an empty string or a guessed number.
+The card documents `valid`, `complete`, `confidence` and `p_null` for generated scalar answers. Handle metadata according to the actual field type and response. Send the result to review when `truncated` is true or an answer is invalid or incomplete. `truncated` describes the answers: the runtime rejects input that is too long instead of cutting it. Check text spans against the retained source when spans are available. Treat a missing purchase order as a correct abstention, not an empty string or a guessed number.
 
 ## Minimal Python CLI after the runtime check passes
 
@@ -174,11 +174,11 @@ Compare Clairic-flash with an already working local general-purpose model, such 
 | Document accuracy | Documents with every field correct divided by all documents. A schema-valid response can still be wrong. |
 | Missing fields | Report false filled values and false abstentions separately. Count null as correct only when the expected value is null. |
 | Schema compliance | Valid responses divided by all attempted requests. Count errors and malformed output; do not silently drop them. |
-| Confidence policy | Choose thresholds on the tuning split. On held-out cases, report accepted-field coverage and accuracy among accepted fields, plus the review count. Missing metadata, truncation and invalid/incomplete answers require review. |
+| Confidence policy | Choose thresholds on the tuning split. On held-out cases, report accepted-field coverage and accuracy among accepted fields, plus the review count. Missing metadata, `truncated: true` and invalid/incomplete answers require review. |
 | Cold time | Fresh-process start through model load and the first response. Exclude downloads and package installation. Record at least three runs. |
 | Warm time | Load once, run three untimed warm-ups, then five passes over the evaluation cases. Synchronize the device before and after timing. Report median, p95, sample count and failures. |
 | Memory | Record peak process resident memory and peak device allocation, with the measurement tool and units. On Apple unified memory, do not add them as independent memory pools. Record swap and memory pressure. |
-| Input handling | Record input size, reported token usage/passes, truncation and any retries. Include retries in end-to-end request time. |
+| Input handling | Record input size, reported token usage/passes, rejected oversized requests and any retries. Include retries in end-to-end request time. |
 
 Use a monotonic clock. Keep power mode, other applications, document order and context settings fixed. Alternate baseline/candidate/baseline runs to detect temperature or background-load changes. Save raw per-request measurements before calculating summaries. See [Measure](4-measure.md) for more detail.
 
