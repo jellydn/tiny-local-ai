@@ -42,7 +42,7 @@ The base model alone is insufficient evidence that this extraction interface wor
 
 **Measured dependency check, not measured inference:** on an arm64 Mac with macOS 27.2.1 and uv 0.13.8, resolution of the official requirements for Python 3.11 failed. This check allowed binary packages only. It did not install the runtime, build source packages or download weights.
 
-To repeat it, first install [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands in a separate experiment directory. Run the check inside tmux, with the directory name as the session name, as required by this repository.
+To repeat it, first install [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands in a separate experiment directory. The check finishes in seconds, so a normal terminal is enough.
 
 ```bash
 curl -fL \
