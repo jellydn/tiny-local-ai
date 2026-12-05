@@ -43,6 +43,7 @@ flowchart LR
 - [Glossary](glossary.md): every term, with a simple explanation and an example.
 - [Worked example: three models on an M1 Max 32 GB](worked-example-m1-max-32gb.md): real results and the lessons from them.
 - [FAQ and troubleshooting](faq.md): common questions and fixes for common errors.
+- [Clairic-flash extraction experiment](clairic-extractor.md): a schema example, Apple Silicon dependency blocker and benchmark plan. Documentation only; local inference is not verified.
 
 ## How to read the numbers
 

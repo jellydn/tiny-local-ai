@@ -17,6 +17,7 @@ New to local AI? Start with the **[learning base](docs/README.md)**: a step-by-s
 | Chat with a local model from the terminal | [Run Inkling 2 Mini](#run-inkling-2-mini) | A local web page and API |
 | Check whether your computer can run it | [Hardware](#hardware-and-memory) | A memory plan |
 | Add your documents | [Prompting and retrieval](#before-you-train) | Answers with relevant source text |
+| Plan typed document extraction | [Clairic-flash experiment](docs/clairic-extractor.md) | Schema example and benchmark plan; local runtime is not verified |
 | Change response style or task behaviour | [Fine-tuning](#fine-tuning-inkling-2-mini) | An evaluated adapter |
 | Understand how training works | [From scratch](#train-a-small-model-from-scratch) | A small educational language model |
 | Learn from measured runs | [Hands-on notes](#hands-on-learning-notes) | Benchmarks and practical lessons |
